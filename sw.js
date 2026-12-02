@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lingogo-chinese-offline-v23';
+const CACHE_NAME = 'lingogo-chinese-offline-v24';
 const CORE_ASSETS = [
   './',
   './index.html',
