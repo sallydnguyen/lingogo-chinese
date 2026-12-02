@@ -601,7 +601,7 @@ function openOnboardingModal(force = false) {
     { id: 'hsk', icon: '🎓', label: 'Luyện thi HSK / HSKK', desc: 'Chinh phục chứng chỉ HSK 1–9 & HSKK nói' },
     { id: 'foundation', icon: '🌱', label: 'Học từ nền tảng Pinyin', desc: 'Thanh điệu, bộ thủ, chiết tự & viết chữ Hán' }
   ];
-  const TIMES = [10, 20, 30];
+  const TIMES = [5, 10, 20, 30];
   const QUESTIONS = [
     {
       level: 'HSK 1', type: 'Từ vựng',
@@ -751,10 +751,9 @@ function openOnboardingModal(force = false) {
       ));
       card.appendChild(h('div', { class: 'stack', style: { gap: '6px' } },
         h('label', { class: 'small', style: { fontWeight: 600 } }, 'Thời gian học mỗi ngày'),
-        h('div', { class: 'row', style: { gap: '8px' } },
+        h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' } },
           TIMES.map((m) => h('button', {
             class: st.dailyMinutes === m ? 'btn small' : 'ghost small',
-            style: { flex: 1 },
             onclick: () => { st.dailyMinutes = m; renderStep(); }
           }, `${m} phút/ngày`))
         )
@@ -1838,16 +1837,16 @@ def main() -> None:
         "}\n"
         "const XP_ITEM = 5; // mỗi từ (hoặc kanji, câu, tình huống) làm đúng = 5 XP",
         "function goal(code = S.lang, d = todayN()) {\n"
-        "  const base = Math.max(10, S.goal || 10);\n"
+        "  const base = Math.max(5, S.goal || 20);\n"
         "  if (S.smartSchedule === false) return base;\n"
         "  const sch = getDaySchedule(d);\n"
         "  if (!sch || !sch.goals || !sch.goals[code]) return base;\n"
-        "  return Math.max(10, Math.round(base * sch.goals[code]));\n"
+        "  return Math.max(5, Math.round(base * sch.goals[code]));\n"
         "}\n\n"
         "const xpOf = (d, code) => ((S.dl || {})[d] || {})[code] || 0;\n"
         "const metGoal = (d, code) => xpOf(d, code) >= goal(code, d);\n"
-        "// Duy trì chuỗi ngày học liên tục (Streak): ít nhất 10 phút học mỗi ngày là đạt mốc\n"
-        "const hasLearnedDay = (d, code) => xpOf(d, code) >= Math.min(10, goal(code, d));\n\n"
+        "// Duy trì chuỗi ngày học liên tục (Streak): ít nhất 5 phút học mỗi ngày là đạt mốc\n"
+        "const hasLearnedDay = (d, code) => xpOf(d, code) >= Math.min(5, goal(code, d));\n\n"
         "function streak(code = S.lang) {\n"
         "  let d = todayN(); if (!hasLearnedDay(d, code)) d--;\n"
         "  let n = 0; while (hasLearnedDay(d, code)) { n++; d--; }\n"
@@ -2242,7 +2241,7 @@ def main() -> None:
         "    goals.replaceChildren(...[[20, 'Tối thiểu', '20 XP ≈ 4 từ mới mỗi thứ tiếng'], [30, 'Vừa phải', '30 XP mỗi thứ tiếng'], [50, 'Nghiêm túc', '50 XP mỗi thứ tiếng']]\n"
         "      .map(([v, t, s]) => h('button', { 'aria-pressed': String(goal === v), onclick: () => { goal = v; draw(); } }, h('span', {}, h('b', {}, t), ' · ', h('span', { class: 'muted' }, s)))));\n"
         "    langs.replaceChildren(...Object.entries(LANGS).map(([k, v]) => h('button', { 'aria-pressed': String(lang === k), lang: v.lang, onclick: () => { lang = k; draw(); start.textContent = 'Bắt đầu học ' + LANGS[lang].short; } }, v.label)));",
-        "    goals.replaceChildren(...[[10, 'Nhẹ nhàng', '10 phút/ngày (Đạt mốc tối thiểu)'], [20, 'Vừa phải', '20 phút/ngày (Khuyên dùng)'], [30, 'Nghiêm túc', '30 phút/ngày (Tiến bộ nhanh)']]\n"
+        "    goals.replaceChildren(...[[5, 'Nhẹ nhàng', '5 phút/ngày (Đạt mốc tối thiểu)'], [10, 'Cơ bản', '10 phút/ngày'], [20, 'Vừa phải', '20 phút/ngày (Khuyên dùng)'], [30, 'Chuyên sâu', '30 phút/ngày (Tiến bộ nhanh)']]\n"
         "      .map(([v, t, s]) => h('button', { 'aria-pressed': String(goal === v), onclick: () => { goal = v; draw(); } }, h('span', {}, h('b', {}, t), ' · ', h('span', { class: 'muted' }, s)))));",
         label="welcome goals without lang picker",
     )
@@ -2555,7 +2554,7 @@ def main() -> None:
         "      h('div', { class: 'week', role: 'img', 'aria-label': days.map((d) => wd[dayDate(d).getUTCDay()] + ': ' + xd(d) + ' XP').join(', ') },\n"
         "        days.map((d) => h('div', { class: d === t ? 'today' : '' }, h('span', {}, xd(d) || ''), h('i', { style: { height: (xd(d) / max * 100) + '%' } }), h('span', {}, wd[dayDate(d).getUTCDay()]))))),\n",
         "  const goalSel = h('select', { id: 'goal', onchange: (e) => { S.goal = Number(e.target.value); save(); toast('Đã lưu mục tiêu ' + S.goal + ' phút/ngày.'); progressView(); } },\n"
-        "    [[10, 'Nhẹ nhàng · 10 phút/ngày (Đạt mốc tối thiểu)'], [20, 'Vừa phải · 20 phút/ngày (Khuyên dùng)'], [30, 'Chuyên sâu · 30 phút/ngày (Tiến bộ nhanh)']].map(([v, l]) => h('option', { value: v, selected: (S.goal || 20) === v }, l)));\n"
+        "    [[5, 'Nhẹ nhàng · 5 phút/ngày (Đạt mốc tối thiểu)'], [10, 'Cơ bản · 10 phút/ngày'], [20, 'Vừa phải · 20 phút/ngày (Khuyên dùng)'], [30, 'Chuyên sâu · 30 phút/ngày (Tiến bộ nhanh)']].map(([v, l]) => h('option', { value: v, selected: (S.goal || 20) === v }, l)));\n"
         "  const smartSchedCheck = h('input', { type: 'checkbox', id: 'smartSched', checked: S.smartSchedule !== false, onchange: (e) => { S.smartSchedule = e.target.checked; save(); toast('Đã cập nhật chế độ lộ trình.'); progressView(); } });\n"
         "  let confirmReset = false;\n"
         "  const resetBtn = h('button', { class: 'ghost block', onclick: async () => {\n"
@@ -2616,7 +2615,7 @@ def main() -> None:
         "      body: [\n"
         "        h('label', { class: 'row', style: { alignItems: 'center', gap: '8px', cursor: 'pointer', fontWeight: 600 } }, smartSchedCheck, h('span', {}, 'Bật lịch nhắc thông minh theo thứ trong tuần')),\n"
         "        h('label', { for: 'goal', class: 'label', style: { marginTop: '4px' } }, 'Thời lượng mục tiêu mỗi ngày'), goalSel,\n"
-        "        h('p', { class: 'small muted', style: { margin: 0 } }, 'Hệ thống tự động tính thời gian học thực tế (ít nhất 10 phút/ngày để giữ Streak).'),\n"
+        "        h('p', { class: 'small muted', style: { margin: 0 } }, 'Hệ thống tự động tính thời gian học thực tế (ít nhất 5 phút/ngày để giữ Streak).'),\n"
         "        h('button', { class: 'ghost mini block', style: { color: 'var(--teal)', border: '1px solid var(--line)', marginTop: '4px' }, onclick: () => openOnboardingModal(true) }, '🎯 Làm lại khảo sát trình độ & mục tiêu'),\n"
         "        h('p', { class: 'small muted', style: { margin: 0 } }, 'Thêm vào màn hình chính trên iPhone: mở link bằng Safari, bấm Chia sẻ, chọn “Thêm vào MH chính”.')\n"
         "      ]\n"
