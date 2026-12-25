@@ -1,0 +1,110 @@
+[
+  {
+    "id": "order", "title": "Gọi món ở nhà hàng", "emoji": "🍜",
+    "intro": "Bạn vào một quán ăn ở Trung Quốc. Nhân viên phục vụ nói trước, bạn chọn câu trả lời đúng nhất.",
+    "turns": [
+      {"npc": {"s": "服务员", "t": "您好，欢迎光临！您想吃什么？", "r": "Nín hǎo, huānyíng guānglín! Nín xiǎng chī shénme?", "m": "Chào quý khách, hoan nghênh! Quý khách muốn ăn gì ạ?"},
+       "options": [
+         {"t": "我想吃面条。", "r": "Wǒ xiǎng chī miàntiáo.", "m": "Tôi muốn ăn mì.", "ok": true, "fb": "Đúng! Cấu trúc: Chủ ngữ + 想 + động từ + tân ngữ."},
+         {"t": "我想面条吃。", "r": "Wǒ xiǎng miàntiáo chī.", "m": "(sai trật tự)", "ok": false, "fb": "Sai trật tự: động từ đứng trước tân ngữ. Phải nói 我想吃面条, không nói 我想面条吃."},
+         {"t": "谢谢，再见。", "r": "Xièxie, zàijiàn.", "m": "Cảm ơn, tạm biệt.", "ok": false, "fb": "Chưa trả lời câu hỏi: nhân viên đang hỏi bạn muốn ăn gì."}
+       ]},
+      {"npc": {"s": "服务员", "t": "要辣吗？", "r": "Yào là ma?", "m": "Có lấy cay không ạ?"},
+       "options": [
+         {"t": "我是辣。", "r": "Wǒ shì là.", "m": "(sai ngữ pháp)", "ok": false, "fb": "Không đặt 是 trước tính từ. Muốn từ chối cay, nói 不要辣 hoặc 不要太辣."},
+         {"t": "不要太辣。", "r": "Bú yào tài là.", "m": "Đừng cay quá.", "ok": true, "fb": "Đúng! 不要 + tính từ chỉ mức độ mong muốn. Chú ý 不 đọc thành bú trước thanh 4 (要)."},
+         {"t": "我不好吃。", "r": "Wǒ bù hǎochī.", "m": "(sai nghĩa)", "ok": false, "fb": "好吃 dùng để khen món ăn ngon, không dùng để trả lời có lấy cay hay không."}
+       ]},
+      {"npc": {"s": "服务员", "t": "您想喝什么？", "r": "Nín xiǎng hē shénme?", "m": "Quý khách muốn uống gì ạ?"},
+       "options": [
+         {"t": "我要茶一杯。", "r": "Wǒ yào chá yì bēi.", "m": "(sai trật tự lượng từ)", "ok": false, "fb": "Lượng từ đứng trước danh từ: số + lượng từ + danh từ → 一杯茶."},
+         {"t": "我喝很好吃。", "r": "Wǒ hē hěn hǎochī.", "m": "(sai nghĩa)", "ok": false, "fb": "好吃 chỉ đồ ăn, và câu này chưa nói rõ bạn muốn uống gì."},
+         {"t": "我要一杯茶。", "r": "Wǒ yào yì bēi chá.", "m": "Tôi lấy một ly trà.", "ok": true, "fb": "Đúng! 我要 + số + 杯 + đồ uống. 一 đọc yì trước thanh 1 (杯)."}
+       ]},
+      {"npc": {"s": "服务员", "t": "菜来了，请慢用。", "r": "Cài lái le, qǐng màn yòng.", "m": "Món ăn lên rồi, xin dùng chậm rãi ạ."},
+       "options": [
+         {"t": "谢谢！这个菜很好吃。", "r": "Xièxie! Zhège cài hěn hǎochī.", "m": "Cảm ơn! Món này rất ngon.", "ok": true, "fb": "Đúng! Cảm ơn rồi khen món ăn rất tự nhiên."},
+         {"t": "对不起！", "r": "Duìbuqǐ!", "m": "Xin lỗi!", "ok": false, "fb": "Bạn không có lỗi gì. Người ta phục vụ món thì bạn nói 谢谢."},
+         {"t": "不客气。", "r": "Bú kèqi.", "m": "Không có gì.", "ok": false, "fb": "不客气 là câu đáp lại lời cảm ơn. Ở đây bạn mới là người được phục vụ, nên nói 谢谢."}
+       ]},
+      {"npc": {"s": "服务员", "t": "还要别的吗？", "r": "Hái yào bié de ma?", "m": "Quý khách còn dùng gì nữa không ạ?"},
+       "options": [
+         {"t": "我不是要。", "r": "Wǒ bú shì yào.", "m": "(sai ngữ pháp)", "ok": false, "fb": "Phủ định động từ 要 chỉ cần 不要, không thêm 是."},
+         {"t": "好吃，再见。", "r": "Hǎochī, zàijiàn.", "m": "Ngon, tạm biệt.", "ok": false, "fb": "Chưa trả lời câu hỏi, và chưa thanh toán đã chào tạm biệt."},
+         {"t": "不要了，请买单。", "r": "Bú yào le, qǐng mǎidān.", "m": "Không cần nữa, xin tính tiền.", "ok": true, "fb": "Đúng! 不要了 = thôi không cần nữa; 买单 = tính tiền."}
+       ]}
+    ]
+  },
+  {
+    "id": "route", "title": "Hỏi đường ra ga tàu điện", "emoji": "🚇",
+    "intro": "Bạn đang lạc ở một ngã tư. Một người qua đường tốt bụng bắt chuyện với bạn.",
+    "turns": [
+      {"npc": {"s": "路人", "t": "你好，需要帮忙吗？", "r": "Nǐ hǎo, xūyào bāngmáng ma?", "m": "Chào bạn, cần giúp không?"},
+       "options": [
+         {"t": "地铁站哪儿在？", "r": "Dìtiězhàn nǎr zài?", "m": "(sai trật tự)", "ok": false, "fb": "Từ để hỏi nơi chốn đứng ở cuối: 地铁站在哪儿？ (在 trước, 哪儿 sau)."},
+         {"t": "我是地铁站。", "r": "Wǒ shì dìtiězhàn.", "m": "(sai nghĩa)", "ok": false, "fb": "Câu này nghĩa là \"tôi là ga tàu điện\". Muốn hỏi vị trí hãy dùng 在哪儿."},
+         {"t": "你好，请问，地铁站在哪儿？", "r": "Nǐ hǎo, qǐngwèn, dìtiězhàn zài nǎr?", "m": "Chào bạn, xin hỏi ga tàu điện ngầm ở đâu?", "ok": true, "fb": "Đúng! 请问 mở đầu lịch sự, rồi 在哪儿 để hỏi vị trí."}
+       ]},
+      {"npc": {"s": "路人", "t": "一直走，到红绿灯往右拐，地铁站在银行对面。", "r": "Yìzhí zǒu, dào hónglǜdēng wǎng yòu guǎi, dìtiězhàn zài yínháng duìmiàn.", "m": "Đi thẳng, đến đèn giao thông rẽ phải, ga tàu ở đối diện ngân hàng."},
+       "options": [
+         {"t": "我不听懂。", "r": "Wǒ bù tīng dǒng.", "m": "(sai ngữ pháp)", "ok": false, "fb": "Phủ định bổ ngữ kết quả dùng 听不懂 (chèn 不 vào giữa), không nói 不听懂."},
+         {"t": "我再见你。", "r": "Wǒ zài jiàn nǐ.", "m": "(sai nghĩa)", "ok": false, "fb": "再见 là câu chào tạm biệt, không phải \"nói lại\". Muốn nhờ nói lại, dùng 再说一遍."},
+         {"t": "我听不懂，请再说一遍。", "r": "Wǒ tīng bu dǒng, qǐng zài shuō yí biàn.", "m": "Tôi nghe không hiểu, xin nói lại một lần.", "ok": true, "fb": "Đúng! 听不懂 + 请再说一遍 là cặp câu cứu cánh cho người mới học."}
+       ]},
+      {"npc": {"s": "路人", "t": "好的，我说慢一点儿：一直走，到红绿灯，往右拐。", "r": "Hǎo de, wǒ shuō màn yìdiǎnr: yìzhí zǒu, dào hónglǜdēng, wǎng yòu guǎi.", "m": "Được, tôi nói chậm hơn: đi thẳng, đến đèn giao thông, rẽ phải."},
+       "options": [
+         {"t": "远不吗？", "r": "Yuǎn bù ma?", "m": "(sai ngữ pháp)", "ok": false, "fb": "Không ghép 不 với 吗. Hỏi có/không dùng 远吗？ hoặc dạng chính phản 远不远？"},
+         {"t": "远吗？", "r": "Yuǎn ma?", "m": "Có xa không?", "ok": true, "fb": "Đúng! Tính từ + 吗 là câu hỏi có/không đơn giản nhất."},
+         {"t": "我不是远。", "r": "Wǒ bú shì yuǎn.", "m": "(sai ngữ pháp)", "ok": false, "fb": "Không dùng 是 trước tính từ, và câu này cũng không phải câu hỏi."}
+       ]},
+      {"npc": {"s": "路人", "t": "不远，走五分钟就到。", "r": "Bù yuǎn, zǒu wǔ fēnzhōng jiù dào.", "m": "Không xa, đi bộ năm phút là đến."},
+       "options": [
+         {"t": "不客气！", "r": "Bú kèqi!", "m": "Không có gì!", "ok": false, "fb": "不客气 là câu đáp lại lời cảm ơn, nhưng bạn mới là người cần cảm ơn."},
+         {"t": "没关系！", "r": "Méi guānxi!", "m": "Không sao!", "ok": false, "fb": "没关系 đáp lại lời xin lỗi. Ở đây không ai xin lỗi cả."},
+         {"t": "太好了，谢谢你的帮助！", "r": "Tài hǎo le, xièxie nǐ de bāngzhù!", "m": "Tuyệt quá, cảm ơn sự giúp đỡ của bạn!", "ok": true, "fb": "Đúng! 太好了 + 谢谢 là cách phản hồi tự nhiên."}
+       ]},
+      {"npc": {"s": "路人", "t": "不客气，再见！", "r": "Bú kèqi, zàijiàn!", "m": "Không có gì, tạm biệt!"},
+       "options": [
+         {"t": "欢迎！", "r": "Huānyíng!", "m": "Hoan nghênh!", "ok": false, "fb": "欢迎 dùng khi đón khách, không dùng để chào tạm biệt."},
+         {"t": "晚安！", "r": "Wǎn'ān!", "m": "Chúc ngủ ngon!", "ok": false, "fb": "晚安 chỉ nói khi đi ngủ hoặc chia tay buổi tối, giữa ban ngày không hợp."},
+         {"t": "再见！", "r": "Zàijiàn!", "m": "Tạm biệt!", "ok": true, "fb": "Đúng! Đơn giản mà đủ lịch sự."}
+       ]}
+    ]
+  },
+  {
+    "id": "meet", "title": "Làm quen bạn mới", "emoji": "🤝",
+    "intro": "Bạn gặp một người bạn Trung Quốc ở lớp học ngoại ngữ. Hãy tự giới thiệu.",
+    "turns": [
+      {"npc": {"s": "李明", "t": "你好！我叫李明，你叫什么名字？", "r": "Nǐ hǎo! Wǒ jiào Lǐ Míng, nǐ jiào shénme míngzi?", "m": "Xin chào! Tôi tên Lý Minh, bạn tên là gì?"},
+       "options": [
+         {"t": "你好，我是叫小红。", "r": "Nǐ hǎo, wǒ shì jiào Xiǎo Hóng.", "m": "(thừa 是)", "ok": false, "fb": "Thừa 是: nói 我叫小红 hoặc 我是小红, không ghép cả hai."},
+         {"t": "你好，我叫小红。", "r": "Nǐ hǎo, wǒ jiào Xiǎo Hóng.", "m": "Chào bạn, tôi tên Tiểu Hồng.", "ok": true, "fb": "Đúng! 我叫 + tên là cách giới thiệu tự nhiên nhất."},
+         {"t": "我名字你好。", "r": "Wǒ míngzi nǐ hǎo.", "m": "(vô nghĩa)", "ok": false, "fb": "Câu không có động từ nên không rõ nghĩa. Hãy dùng 我叫 + tên."}
+       ]},
+      {"npc": {"s": "李明", "t": "你是哪国人？", "r": "Nǐ shì nǎ guó rén?", "m": "Bạn là người nước nào?"},
+       "options": [
+         {"t": "我越南人是。", "r": "Wǒ Yuènán rén shì.", "m": "(sai trật tự)", "ok": false, "fb": "是 đứng giữa chủ ngữ và danh từ: 我是越南人."},
+         {"t": "我是越南。", "r": "Wǒ shì Yuènán.", "m": "(thiếu 人)", "ok": false, "fb": "越南 là tên nước. Muốn nói \"người Việt Nam\" phải thêm 人: 越南人."},
+         {"t": "我是越南人。", "r": "Wǒ shì Yuènán rén.", "m": "Tôi là người Việt Nam.", "ok": true, "fb": "Đúng! Quốc tịch = tên nước + 人."}
+       ]},
+      {"npc": {"s": "李明", "t": "你是学生吗？", "r": "Nǐ shì xuésheng ma?", "m": "Bạn là học sinh à?"},
+       "options": [
+         {"t": "我不学生。", "r": "Wǒ bù xuésheng.", "m": "(thiếu 是)", "ok": false, "fb": "Phủ định của 是 là 不是 (đọc bú shì). Không bỏ 是."},
+         {"t": "我不是学生，我是老师吗？", "r": "Wǒ bú shì xuésheng, wǒ shì lǎoshī ma?", "m": "(thừa 吗)", "ok": false, "fb": "吗 chỉ dùng để hỏi. Câu trả lời khẳng định không thêm 吗."},
+         {"t": "我不是学生，我是老师。", "r": "Wǒ bú shì xuésheng, wǒ shì lǎoshī.", "m": "Tôi không phải học sinh, tôi là giáo viên.", "ok": true, "fb": "Đúng! 不是 rồi nói rõ mình là ai."}
+       ]},
+      {"npc": {"s": "李明", "t": "你会说中文吗？", "r": "Nǐ huì shuō Zhōngwén ma?", "m": "Bạn biết nói tiếng Trung không?"},
+       "options": [
+         {"t": "我说会一点儿中文。", "r": "Wǒ shuō huì yìdiǎnr Zhōngwén.", "m": "(sai trật tự)", "ok": false, "fb": "会 đứng trước động từ: 我会说一点儿中文."},
+         {"t": "我很会中文说。", "r": "Wǒ hěn huì Zhōngwén shuō.", "m": "(sai trật tự)", "ok": false, "fb": "Động từ 说 phải đứng trước tân ngữ 中文: 我会说中文."},
+         {"t": "我会说一点儿中文。", "r": "Wǒ huì shuō yìdiǎnr Zhōngwén.", "m": "Tôi biết nói một chút tiếng Trung.", "ok": true, "fb": "Đúng! 会 + động từ + 一点儿 + tân ngữ."}
+       ]},
+      {"npc": {"s": "李明", "t": "很高兴认识你！", "r": "Hěn gāoxìng rènshi nǐ!", "m": "Rất vui được làm quen với bạn!"},
+       "options": [
+         {"t": "我很高兴认识你也。", "r": "Wǒ hěn gāoxìng rènshi nǐ yě.", "m": "(sai vị trí 也)", "ok": false, "fb": "也 phải đứng trước động từ hoặc tính từ: 我也很高兴认识你."},
+         {"t": "不客气。", "r": "Bú kèqi.", "m": "Không có gì.", "ok": false, "fb": "Chưa ai cảm ơn bạn, nên 不客气 không hợp ngữ cảnh."},
+         {"t": "我也很高兴认识你。", "r": "Wǒ yě hěn gāoxìng rènshi nǐ.", "m": "Tôi cũng rất vui được làm quen với bạn.", "ok": true, "fb": "Đúng! 也 đứng ngay sau chủ ngữ, trước 很."}
+       ]}
+    ]
+  }
+]

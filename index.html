@@ -1481,7 +1481,7 @@ input.ielts-inline-input {
    Dữ liệu bài học nằm trong data/<ngôn ngữ>.json (tải khi cần), âm thanh thu sẵn
    trong audio/, nét chữ trong data/strokes-<zh|ja>.json.
    ===================================================================== */
-const APP_BUILD_ID = '20261202-0245';
+const APP_BUILD_ID = '20261225-1000';
 const LANGS = {
   zh: { label: '中文', vi: 'Tiếng Trung', short: 'Trung', folder: '', tts: 'zh-CN', rec: 'zh-CN', lang: 'zh-Hans', cjk: true },
 };
@@ -1501,16 +1501,17 @@ const CATEGORIES = {
     { id: 'hsk7', name: 'Cao cấp 1', short: 'HSK 7', icon: '🎓', level: 'HSK 7', count: '30 bài', desc: 'Phương pháp nghiên cứu học thuật, tổng quan tài liệu và kinh tế vĩ mô toàn cầu' },
     { id: 'hsk8', name: 'Cao cấp 2', short: 'HSK 8', icon: '🏛️', level: 'HSK 8', count: '30 bài', desc: 'Quan hệ quốc tế, ngoại giao đa phương, pháp luật và sở hữu trí tuệ' },
     { id: 'hsk9', name: 'Cao cấp 3', short: 'HSK 9', icon: '👑', level: 'HSK 9', count: '30 bài', desc: 'Tư biện triết học, tư tưởng truyền thống và nghệ thuật dịch thuật Tín - Đạt - Nhã' },
-    { id: 'all', name: 'Tất cả các chủ đề', short: 'Tất cả', icon: '🌐', level: 'HSK 1–9', count: '290 bài', desc: 'Toàn bộ 290 bài học theo khung tiêu chuẩn giáo trình HSK 3.0 từ Cấp 1 đến Cấp 9' }
+    { id: 'tutor', name: 'Gia sư 200 từ', short: 'Gia sư', icon: '🧑‍🏫', level: 'Giao tiếp', count: '12 bài', desc: '200 từ thông dụng nhất: chào hỏi, ăn uống, chỉ đường, câu hỏi, thời gian, cảm xúc' },
+    { id: 'all', name: 'Tất cả các chủ đề', short: 'Tất cả', icon: '🌐', level: 'HSK 1–9', count: '302 bài', desc: 'Toàn bộ 302 bài học theo khung tiêu chuẩn giáo trình HSK 3.0 từ Cấp 1 đến Cấp 9' }
   ]
 };
 
 // ===== DỮ LIỆU ĐỊNH DANH BÀI HỌC, TIẾN ĐỘ & LỘ TRÌNH DỰ BÁO CÁN ĐÍCH =====
-const TOPIC_META = {"zh":{"36":["hsk1",5],"1":["hsk1",7],"48":["hsk1",7],"3":["hsk1",6],"46":["hsk1",7],"2":["hsk1",7],"47":["hsk1",6],"58":["hsk1",7],"59":["hsk1",7],"60":["hsk1",7],"61":["hsk1",7],"49":["hsk2",8],"51":["hsk2",6],"50":["hsk2",6],"4":["hsk2",5],"5":["hsk2",6],"6":["hsk2",7],"7":["hsk2",5],"12":["hsk2",5],"13":["hsk2",5],"9":["hsk2",5],"62":["hsk2",8],"63":["hsk2",9],"64":["hsk2",9],"11":["hsk3",4],"14":["hsk3",7],"15":["hsk3",7],"37":["hsk3",5],"38":["hsk3",5],"39":["hsk3",6],"41":["hsk3",9],"44":["hsk3",6],"25":["hsk3",4],"26":["hsk3",4],"65":["hsk3",10],"66":["hsk3",7],"67":["hsk3",8],"68":["hsk3",9],"69":["hsk3",8],"70":["hsk3",8],"71":["hsk3",9],"72":["hsk3",7],"73":["hsk3",7],"74":["hsk3",7],"75":["hsk3",8],"76":["hsk3",8],"77":["hsk3",7],"42":["hsk4",8],"43":["hsk4",4],"27":["hsk4",4],"28":["hsk4",4],"29":["hsk4",5],"30":["hsk4",4],"31":["hsk4",4],"32":["hsk4",4],"78":["hsk4",7],"79":["hsk4",7],"80":["hsk4",7],"81":["hsk4",7],"82":["hsk4",7],"83":["hsk4",7],"84":["hsk4",7],"85":["hsk4",7],"86":["hsk4",7],"87":["hsk4",7],"88":["hsk4",7],"89":["hsk4",7],"90":["hsk4",7],"91":["hsk4",7],"92":["hsk4",7],"93":["hsk4",7],"94":["hsk4",7],"95":["hsk4",7],"96":["hsk4",7],"97":["hsk4",7],"98":["hsk4",7],"99":["hsk4",7],"100":["hsk4",7],"101":["hsk4",7],"102":["hsk4",7],"103":["hsk4",7],"104":["hsk4",7],"105":["hsk4",7],"106":["hsk4",7],"107":["hsk4",7],"33":["hsk5",5],"20":["hsk5",5],"34":["hsk5",4],"35":["hsk5",4],"17":["hsk5",4],"21":["hsk5",7],"108":["hsk5",8],"109":["hsk5",8],"110":["hsk5",8],"111":["hsk5",8],"112":["hsk5",8],"113":["hsk5",8],"114":["hsk5",8],"115":["hsk5",8],"116":["hsk5",8],"117":["hsk5",8],"118":["hsk5",8],"119":["hsk5",8],"120":["hsk5",8],"121":["hsk5",8],"122":["hsk5",8],"123":["hsk5",7],"124":["hsk5",7],"125":["hsk5",7],"126":["hsk5",7],"127":["hsk5",7],"128":["hsk5",7],"129":["hsk5",7],"130":["hsk5",7],"131":["hsk5",7],"132":["hsk5",7],"133":["hsk5",7],"134":["hsk5",7],"135":["hsk5",7],"136":["hsk5",7],"137":["hsk5",7],"138":["hsk5",7],"139":["hsk5",7],"140":["hsk5",7],"141":["hsk5",7],"142":["hsk5",7],"143":["hsk5",7],"144":["hsk5",7],"145":["hsk5",7],"146":["hsk5",7],"147":["hsk5",7],"148":["hsk5",7],"149":["hsk5",7],"150":["hsk5",7],"151":["hsk5",7],"152":["hsk5",7],"153":["hsk5",7],"154":["hsk5",7],"155":["hsk5",7],"156":["hsk5",7],"157":["hsk5",7],"22":["hsk6",4],"18":["hsk6",4],"19":["hsk6",7],"23":["hsk6",4],"158":["hsk6",8],"159":["hsk6",8],"160":["hsk6",8],"161":["hsk6",8],"162":["hsk6",8],"163":["hsk6",8],"164":["hsk6",8],"165":["hsk6",8],"166":["hsk6",8],"167":["hsk6",8],"168":["hsk6",8],"169":["hsk6",8],"170":["hsk6",8],"171":["hsk6",8],"172":["hsk6",8],"173":["hsk6",8],"174":["hsk6",8],"175":["hsk6",7],"176":["hsk6",7],"177":["hsk6",7],"178":["hsk6",7],"179":["hsk6",7],"180":["hsk6",7],"181":["hsk6",7],"182":["hsk6",7],"183":["hsk6",7],"184":["hsk6",7],"185":["hsk6",7],"186":["hsk6",7],"187":["hsk6",7],"188":["hsk6",7],"189":["hsk6",7],"190":["hsk6",7],"191":["hsk6",7],"192":["hsk6",7],"193":["hsk6",7],"194":["hsk6",7],"195":["hsk6",7],"196":["hsk6",7],"197":["hsk6",7],"198":["hsk6",7],"199":["hsk6",7],"200":["hsk6",7],"201":["hsk6",7],"202":["hsk6",7],"203":["hsk6",7],"204":["hsk6",7],"205":["hsk6",7],"206":["hsk6",7],"207":["hsk6",7],"208":["hsk6",7],"209":["hsk6",7],"52":["hsk7",4],"53":["hsk7",4],"210":["hsk7",7],"211":["hsk7",7],"212":["hsk7",7],"213":["hsk7",7],"214":["hsk7",7],"215":["hsk7",7],"216":["hsk7",7],"217":["hsk7",7],"218":["hsk7",7],"219":["hsk7",7],"220":["hsk7",7],"221":["hsk7",7],"222":["hsk7",7],"223":["hsk7",7],"224":["hsk7",7],"225":["hsk7",7],"226":["hsk7",7],"227":["hsk7",7],"228":["hsk7",7],"229":["hsk7",7],"230":["hsk7",7],"231":["hsk7",7],"232":["hsk7",7],"233":["hsk7",7],"234":["hsk7",7],"235":["hsk7",7],"236":["hsk7",7],"237":["hsk7",7],"54":["hsk8",4],"55":["hsk8",4],"238":["hsk8",7],"239":["hsk8",7],"240":["hsk8",7],"241":["hsk8",7],"242":["hsk8",7],"243":["hsk8",7],"244":["hsk8",7],"245":["hsk8",7],"246":["hsk8",7],"247":["hsk8",7],"248":["hsk8",7],"249":["hsk8",7],"250":["hsk8",7],"251":["hsk8",7],"252":["hsk8",7],"253":["hsk8",7],"254":["hsk8",7],"255":["hsk8",7],"256":["hsk8",7],"257":["hsk8",7],"258":["hsk8",7],"259":["hsk8",7],"260":["hsk8",7],"261":["hsk8",7],"262":["hsk8",7],"263":["hsk8",7],"264":["hsk8",7],"265":["hsk8",7],"56":["hsk9",4],"57":["hsk9",4],"266":["hsk9",7],"267":["hsk9",7],"268":["hsk9",7],"269":["hsk9",7],"270":["hsk9",7],"271":["hsk9",7],"272":["hsk9",7],"273":["hsk9",7],"274":["hsk9",7],"275":["hsk9",7],"276":["hsk9",7],"277":["hsk9",7],"278":["hsk9",7],"279":["hsk9",7],"280":["hsk9",7],"281":["hsk9",7],"282":["hsk9",7],"283":["hsk9",7],"284":["hsk9",7],"285":["hsk9",7],"286":["hsk9",7],"287":["hsk9",7],"288":["hsk9",7],"289":["hsk9",7],"290":["hsk9",7],"291":["hsk9",7],"292":["hsk9",7],"301":["hsk2",4],"302":["hsk2",4],"303":["hsk3",4],"293":["hsk9",7]}};
-const CAT_TOTAL_TOPICS = {"zh":{"hsk1":11,"hsk2":15,"hsk3":24,"hsk4":38,"hsk5":56,"hsk6":56,"hsk7":30,"hsk8":30,"hsk9":30}};
-const CAT_TOTAL_LESSONS = {"zh":{"hsk1":73,"hsk2":84,"hsk3":160,"hsk4":247,"hsk5":394,"hsk6":400,"hsk7":204,"hsk8":204,"hsk9":204}};
-const LANG_TOTAL_TOPICS = {"zh":290};
-const LANG_TOTAL_LESSONS = {"zh":1982};
+const TOPIC_META = {"zh":{"36":["hsk1",5],"1":["hsk1",7],"48":["hsk1",7],"3":["hsk1",6],"46":["hsk1",7],"2":["hsk1",7],"47":["hsk1",6],"58":["hsk1",7],"59":["hsk1",7],"60":["hsk1",7],"61":["hsk1",7],"49":["hsk2",8],"51":["hsk2",6],"50":["hsk2",6],"4":["hsk2",5],"5":["hsk2",6],"6":["hsk2",7],"7":["hsk2",5],"12":["hsk2",5],"13":["hsk2",5],"9":["hsk2",5],"62":["hsk2",8],"63":["hsk2",9],"64":["hsk2",9],"11":["hsk3",4],"14":["hsk3",7],"15":["hsk3",7],"37":["hsk3",5],"38":["hsk3",5],"39":["hsk3",6],"41":["hsk3",9],"44":["hsk3",6],"25":["hsk3",4],"26":["hsk3",4],"65":["hsk3",10],"66":["hsk3",7],"67":["hsk3",8],"68":["hsk3",9],"69":["hsk3",8],"70":["hsk3",8],"71":["hsk3",9],"72":["hsk3",7],"73":["hsk3",7],"74":["hsk3",7],"75":["hsk3",8],"76":["hsk3",8],"77":["hsk3",7],"42":["hsk4",8],"43":["hsk4",4],"27":["hsk4",4],"28":["hsk4",4],"29":["hsk4",5],"30":["hsk4",4],"31":["hsk4",4],"32":["hsk4",4],"78":["hsk4",7],"79":["hsk4",7],"80":["hsk4",7],"81":["hsk4",7],"82":["hsk4",7],"83":["hsk4",7],"84":["hsk4",7],"85":["hsk4",7],"86":["hsk4",7],"87":["hsk4",7],"88":["hsk4",7],"89":["hsk4",7],"90":["hsk4",7],"91":["hsk4",7],"92":["hsk4",7],"93":["hsk4",7],"94":["hsk4",7],"95":["hsk4",7],"96":["hsk4",7],"97":["hsk4",7],"98":["hsk4",7],"99":["hsk4",7],"100":["hsk4",7],"101":["hsk4",7],"102":["hsk4",7],"103":["hsk4",7],"104":["hsk4",7],"105":["hsk4",7],"106":["hsk4",7],"107":["hsk4",7],"33":["hsk5",5],"20":["hsk5",5],"34":["hsk5",4],"35":["hsk5",4],"17":["hsk5",4],"21":["hsk5",7],"108":["hsk5",8],"109":["hsk5",8],"110":["hsk5",8],"111":["hsk5",8],"112":["hsk5",8],"113":["hsk5",8],"114":["hsk5",8],"115":["hsk5",8],"116":["hsk5",8],"117":["hsk5",8],"118":["hsk5",8],"119":["hsk5",8],"120":["hsk5",8],"121":["hsk5",8],"122":["hsk5",8],"123":["hsk5",7],"124":["hsk5",7],"125":["hsk5",7],"126":["hsk5",7],"127":["hsk5",7],"128":["hsk5",7],"129":["hsk5",7],"130":["hsk5",7],"131":["hsk5",7],"132":["hsk5",7],"133":["hsk5",7],"134":["hsk5",7],"135":["hsk5",7],"136":["hsk5",7],"137":["hsk5",7],"138":["hsk5",7],"139":["hsk5",7],"140":["hsk5",7],"141":["hsk5",7],"142":["hsk5",7],"143":["hsk5",7],"144":["hsk5",7],"145":["hsk5",7],"146":["hsk5",7],"147":["hsk5",7],"148":["hsk5",7],"149":["hsk5",7],"150":["hsk5",7],"151":["hsk5",7],"152":["hsk5",7],"153":["hsk5",7],"154":["hsk5",7],"155":["hsk5",7],"156":["hsk5",7],"157":["hsk5",7],"22":["hsk6",4],"18":["hsk6",4],"19":["hsk6",7],"23":["hsk6",4],"158":["hsk6",8],"159":["hsk6",8],"160":["hsk6",8],"161":["hsk6",8],"162":["hsk6",8],"163":["hsk6",8],"164":["hsk6",8],"165":["hsk6",8],"166":["hsk6",8],"167":["hsk6",8],"168":["hsk6",8],"169":["hsk6",8],"170":["hsk6",8],"171":["hsk6",8],"172":["hsk6",8],"173":["hsk6",8],"174":["hsk6",8],"175":["hsk6",7],"176":["hsk6",7],"177":["hsk6",7],"178":["hsk6",7],"179":["hsk6",7],"180":["hsk6",7],"181":["hsk6",7],"182":["hsk6",7],"183":["hsk6",7],"184":["hsk6",7],"185":["hsk6",7],"186":["hsk6",7],"187":["hsk6",7],"188":["hsk6",7],"189":["hsk6",7],"190":["hsk6",7],"191":["hsk6",7],"192":["hsk6",7],"193":["hsk6",7],"194":["hsk6",7],"195":["hsk6",7],"196":["hsk6",7],"197":["hsk6",7],"198":["hsk6",7],"199":["hsk6",7],"200":["hsk6",7],"201":["hsk6",7],"202":["hsk6",7],"203":["hsk6",7],"204":["hsk6",7],"205":["hsk6",7],"206":["hsk6",7],"207":["hsk6",7],"208":["hsk6",7],"209":["hsk6",7],"52":["hsk7",4],"53":["hsk7",4],"210":["hsk7",7],"211":["hsk7",7],"212":["hsk7",7],"213":["hsk7",7],"214":["hsk7",7],"215":["hsk7",7],"216":["hsk7",7],"217":["hsk7",7],"218":["hsk7",7],"219":["hsk7",7],"220":["hsk7",7],"221":["hsk7",7],"222":["hsk7",7],"223":["hsk7",7],"224":["hsk7",7],"225":["hsk7",7],"226":["hsk7",7],"227":["hsk7",7],"228":["hsk7",7],"229":["hsk7",7],"230":["hsk7",7],"231":["hsk7",7],"232":["hsk7",7],"233":["hsk7",7],"234":["hsk7",7],"235":["hsk7",7],"236":["hsk7",7],"237":["hsk7",7],"54":["hsk8",4],"55":["hsk8",4],"238":["hsk8",7],"239":["hsk8",7],"240":["hsk8",7],"241":["hsk8",7],"242":["hsk8",7],"243":["hsk8",7],"244":["hsk8",7],"245":["hsk8",7],"246":["hsk8",7],"247":["hsk8",7],"248":["hsk8",7],"249":["hsk8",7],"250":["hsk8",7],"251":["hsk8",7],"252":["hsk8",7],"253":["hsk8",7],"254":["hsk8",7],"255":["hsk8",7],"256":["hsk8",7],"257":["hsk8",7],"258":["hsk8",7],"259":["hsk8",7],"260":["hsk8",7],"261":["hsk8",7],"262":["hsk8",7],"263":["hsk8",7],"264":["hsk8",7],"265":["hsk8",7],"56":["hsk9",4],"57":["hsk9",4],"266":["hsk9",7],"267":["hsk9",7],"268":["hsk9",7],"269":["hsk9",7],"270":["hsk9",7],"271":["hsk9",7],"272":["hsk9",7],"273":["hsk9",7],"274":["hsk9",7],"275":["hsk9",7],"276":["hsk9",7],"277":["hsk9",7],"278":["hsk9",7],"279":["hsk9",7],"280":["hsk9",7],"281":["hsk9",7],"282":["hsk9",7],"283":["hsk9",7],"284":["hsk9",7],"285":["hsk9",7],"286":["hsk9",7],"287":["hsk9",7],"288":["hsk9",7],"289":["hsk9",7],"290":["hsk9",7],"291":["hsk9",7],"292":["hsk9",7],"301":["hsk2",4],"302":["hsk2",4],"303":["hsk3",4],"293":["hsk9",7],"304":["tutor",7],"305":["tutor",7],"306":["tutor",8],"307":["tutor",8],"308":["tutor",7],"309":["tutor",7],"310":["tutor",5],"311":["tutor",5],"312":["tutor",5],"313":["tutor",5],"314":["tutor",6],"315":["tutor",6]}};
+const CAT_TOTAL_TOPICS = {"zh":{"hsk1":11,"hsk2":15,"hsk3":24,"hsk4":38,"hsk5":56,"hsk6":56,"hsk7":30,"hsk8":30,"hsk9":30,"tutor":12}};
+const CAT_TOTAL_LESSONS = {"zh":{"hsk1":73,"hsk2":84,"hsk3":160,"hsk4":247,"hsk5":394,"hsk6":400,"hsk7":204,"hsk8":204,"hsk9":204,"tutor":76}};
+const LANG_TOTAL_TOPICS = {"zh":302};
+const LANG_TOTAL_LESSONS = {"zh":2058};
 let PICK_TAB = 'progress'; // 'progress' | 'schedule' | 'roadmap'
 let STUDY_PACE = 'schedule'; // 'schedule' | 'daily1' | 'daily2'
 let ROADMAP_LANG = ''; // '' (mặc định dùng S.lang) | 'all' | 'en' | 'zh' | 'ja'
@@ -3788,7 +3789,7 @@ const tw = (text, cls, extra) => h('span', Object.assign({ class: cls || '', lan
 const listenBtns = (code, text) => h('div', { class: 'listen' },
   spk(code, text, { cls: 'big' }), spk(code, text, { slow: true, cls: 'big' }));
 // Nút ngôn ngữ đang học ở đầu trang: bấm để quay về màn hình chọn ngôn ngữ
-function langSwitch() {
+function langSwitchBase() {
   return h('button', { class: 'langchip', 'aria-label': 'Lộ trình & Thời gian biểu', title: 'Xem lộ trình học & tiến độ', onclick: () => { ROADMAP_LANG = 'zh'; PICK_TAB = 'roadmap'; PICK_HUB_OPEN = true; go('pick'); } },
     h('span', {}, '🗺️ Lộ trình'));
 }
@@ -5103,7 +5104,7 @@ function renderRoadmapTabContent(t) {
             h('span', { class: 'small', style: { fontWeight: 700 } }, c === 'ja'
               ? '🏁 Dự kiến hoàn thành Giáo trình Sơ cấp Minna & Giao tiếp (26 bài):'
               : (c === 'zh'
-                ? '🏁 Dự kiến hoàn thành Toàn bộ Giáo trình HSK 3.0 (290 bài):'
+                ? '🏁 Dự kiến hoàn thành Toàn bộ Giáo trình HSK 3.0 (302 bài):'
                 : '🏁 Dự kiến hoàn thành Toàn bộ Khóa học Tiếng Anh (' + p.totalAllTopics + ' bài):')
             ),
             h('b', { style: { color: p.remainingTopics === 0 ? 'var(--good)' : 'var(--teal)', fontSize: '.9rem' } }, estAll.timeText)
@@ -23296,6 +23297,300 @@ async function checkAppUpdate(force) {
     window.location.replace(u.toString());
   } catch (e) {}
 }
+// <TUTOR-MODULE>
+// ===== GIA SƯ 200 TỪ: kế hoạch 30 ngày · hội thoại tình huống · đo tiến bộ · lời nhắc gia sư AI =====
+// Nguồn: tools/tutor_module.js (được tools/inject_tutor.py chèn vào index.html). Không sửa trực tiếp trong index.html.
+const TUTOR_KEY = 'lingogo-zh-tutor-v1';
+const TUTOR_ROLEPLAYS = [{"id":"order","title":"Gọi món ở nhà hàng","emoji":"🍜","intro":"Bạn vào một quán ăn ở Trung Quốc. Nhân viên phục vụ nói trước, bạn chọn câu trả lời đúng nhất.","turns":[{"npc":{"s":"服务员","t":"您好，欢迎光临！您想吃什么？","r":"Nín hǎo, huānyíng guānglín! Nín xiǎng chī shénme?","m":"Chào quý khách, hoan nghênh! Quý khách muốn ăn gì ạ?"},"options":[{"t":"我想吃面条。","r":"Wǒ xiǎng chī miàntiáo.","m":"Tôi muốn ăn mì.","ok":true,"fb":"Đúng! Cấu trúc: Chủ ngữ + 想 + động từ + tân ngữ."},{"t":"我想面条吃。","r":"Wǒ xiǎng miàntiáo chī.","m":"(sai trật tự)","ok":false,"fb":"Sai trật tự: động từ đứng trước tân ngữ. Phải nói 我想吃面条, không nói 我想面条吃."},{"t":"谢谢，再见。","r":"Xièxie, zàijiàn.","m":"Cảm ơn, tạm biệt.","ok":false,"fb":"Chưa trả lời câu hỏi: nhân viên đang hỏi bạn muốn ăn gì."}]},{"npc":{"s":"服务员","t":"要辣吗？","r":"Yào là ma?","m":"Có lấy cay không ạ?"},"options":[{"t":"我是辣。","r":"Wǒ shì là.","m":"(sai ngữ pháp)","ok":false,"fb":"Không đặt 是 trước tính từ. Muốn từ chối cay, nói 不要辣 hoặc 不要太辣."},{"t":"不要太辣。","r":"Bú yào tài là.","m":"Đừng cay quá.","ok":true,"fb":"Đúng! 不要 + tính từ chỉ mức độ mong muốn. Chú ý 不 đọc thành bú trước thanh 4 (要)."},{"t":"我不好吃。","r":"Wǒ bù hǎochī.","m":"(sai nghĩa)","ok":false,"fb":"好吃 dùng để khen món ăn ngon, không dùng để trả lời có lấy cay hay không."}]},{"npc":{"s":"服务员","t":"您想喝什么？","r":"Nín xiǎng hē shénme?","m":"Quý khách muốn uống gì ạ?"},"options":[{"t":"我要茶一杯。","r":"Wǒ yào chá yì bēi.","m":"(sai trật tự lượng từ)","ok":false,"fb":"Lượng từ đứng trước danh từ: số + lượng từ + danh từ → 一杯茶."},{"t":"我喝很好吃。","r":"Wǒ hē hěn hǎochī.","m":"(sai nghĩa)","ok":false,"fb":"好吃 chỉ đồ ăn, và câu này chưa nói rõ bạn muốn uống gì."},{"t":"我要一杯茶。","r":"Wǒ yào yì bēi chá.","m":"Tôi lấy một ly trà.","ok":true,"fb":"Đúng! 我要 + số + 杯 + đồ uống. 一 đọc yì trước thanh 1 (杯)."}]},{"npc":{"s":"服务员","t":"菜来了，请慢用。","r":"Cài lái le, qǐng màn yòng.","m":"Món ăn lên rồi, xin dùng chậm rãi ạ."},"options":[{"t":"谢谢！这个菜很好吃。","r":"Xièxie! Zhège cài hěn hǎochī.","m":"Cảm ơn! Món này rất ngon.","ok":true,"fb":"Đúng! Cảm ơn rồi khen món ăn rất tự nhiên."},{"t":"对不起！","r":"Duìbuqǐ!","m":"Xin lỗi!","ok":false,"fb":"Bạn không có lỗi gì. Người ta phục vụ món thì bạn nói 谢谢."},{"t":"不客气。","r":"Bú kèqi.","m":"Không có gì.","ok":false,"fb":"不客气 là câu đáp lại lời cảm ơn. Ở đây bạn mới là người được phục vụ, nên nói 谢谢."}]},{"npc":{"s":"服务员","t":"还要别的吗？","r":"Hái yào bié de ma?","m":"Quý khách còn dùng gì nữa không ạ?"},"options":[{"t":"我不是要。","r":"Wǒ bú shì yào.","m":"(sai ngữ pháp)","ok":false,"fb":"Phủ định động từ 要 chỉ cần 不要, không thêm 是."},{"t":"好吃，再见。","r":"Hǎochī, zàijiàn.","m":"Ngon, tạm biệt.","ok":false,"fb":"Chưa trả lời câu hỏi, và chưa thanh toán đã chào tạm biệt."},{"t":"不要了，请买单。","r":"Bú yào le, qǐng mǎidān.","m":"Không cần nữa, xin tính tiền.","ok":true,"fb":"Đúng! 不要了 = thôi không cần nữa; 买单 = tính tiền."}]}]},{"id":"route","title":"Hỏi đường ra ga tàu điện","emoji":"🚇","intro":"Bạn đang lạc ở một ngã tư. Một người qua đường tốt bụng bắt chuyện với bạn.","turns":[{"npc":{"s":"路人","t":"你好，需要帮忙吗？","r":"Nǐ hǎo, xūyào bāngmáng ma?","m":"Chào bạn, cần giúp không?"},"options":[{"t":"地铁站哪儿在？","r":"Dìtiězhàn nǎr zài?","m":"(sai trật tự)","ok":false,"fb":"Từ để hỏi nơi chốn đứng ở cuối: 地铁站在哪儿？ (在 trước, 哪儿 sau)."},{"t":"我是地铁站。","r":"Wǒ shì dìtiězhàn.","m":"(sai nghĩa)","ok":false,"fb":"Câu này nghĩa là \"tôi là ga tàu điện\". Muốn hỏi vị trí hãy dùng 在哪儿."},{"t":"你好，请问，地铁站在哪儿？","r":"Nǐ hǎo, qǐngwèn, dìtiězhàn zài nǎr?","m":"Chào bạn, xin hỏi ga tàu điện ngầm ở đâu?","ok":true,"fb":"Đúng! 请问 mở đầu lịch sự, rồi 在哪儿 để hỏi vị trí."}]},{"npc":{"s":"路人","t":"一直走，到红绿灯往右拐，地铁站在银行对面。","r":"Yìzhí zǒu, dào hónglǜdēng wǎng yòu guǎi, dìtiězhàn zài yínháng duìmiàn.","m":"Đi thẳng, đến đèn giao thông rẽ phải, ga tàu ở đối diện ngân hàng."},"options":[{"t":"我不听懂。","r":"Wǒ bù tīng dǒng.","m":"(sai ngữ pháp)","ok":false,"fb":"Phủ định bổ ngữ kết quả dùng 听不懂 (chèn 不 vào giữa), không nói 不听懂."},{"t":"我再见你。","r":"Wǒ zài jiàn nǐ.","m":"(sai nghĩa)","ok":false,"fb":"再见 là câu chào tạm biệt, không phải \"nói lại\". Muốn nhờ nói lại, dùng 再说一遍."},{"t":"我听不懂，请再说一遍。","r":"Wǒ tīng bu dǒng, qǐng zài shuō yí biàn.","m":"Tôi nghe không hiểu, xin nói lại một lần.","ok":true,"fb":"Đúng! 听不懂 + 请再说一遍 là cặp câu cứu cánh cho người mới học."}]},{"npc":{"s":"路人","t":"好的，我说慢一点儿：一直走，到红绿灯，往右拐。","r":"Hǎo de, wǒ shuō màn yìdiǎnr: yìzhí zǒu, dào hónglǜdēng, wǎng yòu guǎi.","m":"Được, tôi nói chậm hơn: đi thẳng, đến đèn giao thông, rẽ phải."},"options":[{"t":"远不吗？","r":"Yuǎn bù ma?","m":"(sai ngữ pháp)","ok":false,"fb":"Không ghép 不 với 吗. Hỏi có/không dùng 远吗？ hoặc dạng chính phản 远不远？"},{"t":"远吗？","r":"Yuǎn ma?","m":"Có xa không?","ok":true,"fb":"Đúng! Tính từ + 吗 là câu hỏi có/không đơn giản nhất."},{"t":"我不是远。","r":"Wǒ bú shì yuǎn.","m":"(sai ngữ pháp)","ok":false,"fb":"Không dùng 是 trước tính từ, và câu này cũng không phải câu hỏi."}]},{"npc":{"s":"路人","t":"不远，走五分钟就到。","r":"Bù yuǎn, zǒu wǔ fēnzhōng jiù dào.","m":"Không xa, đi bộ năm phút là đến."},"options":[{"t":"不客气！","r":"Bú kèqi!","m":"Không có gì!","ok":false,"fb":"不客气 là câu đáp lại lời cảm ơn, nhưng bạn mới là người cần cảm ơn."},{"t":"没关系！","r":"Méi guānxi!","m":"Không sao!","ok":false,"fb":"没关系 đáp lại lời xin lỗi. Ở đây không ai xin lỗi cả."},{"t":"太好了，谢谢你的帮助！","r":"Tài hǎo le, xièxie nǐ de bāngzhù!","m":"Tuyệt quá, cảm ơn sự giúp đỡ của bạn!","ok":true,"fb":"Đúng! 太好了 + 谢谢 là cách phản hồi tự nhiên."}]},{"npc":{"s":"路人","t":"不客气，再见！","r":"Bú kèqi, zàijiàn!","m":"Không có gì, tạm biệt!"},"options":[{"t":"欢迎！","r":"Huānyíng!","m":"Hoan nghênh!","ok":false,"fb":"欢迎 dùng khi đón khách, không dùng để chào tạm biệt."},{"t":"晚安！","r":"Wǎn'ān!","m":"Chúc ngủ ngon!","ok":false,"fb":"晚安 chỉ nói khi đi ngủ hoặc chia tay buổi tối, giữa ban ngày không hợp."},{"t":"再见！","r":"Zàijiàn!","m":"Tạm biệt!","ok":true,"fb":"Đúng! Đơn giản mà đủ lịch sự."}]}]},{"id":"meet","title":"Làm quen bạn mới","emoji":"🤝","intro":"Bạn gặp một người bạn Trung Quốc ở lớp học ngoại ngữ. Hãy tự giới thiệu.","turns":[{"npc":{"s":"李明","t":"你好！我叫李明，你叫什么名字？","r":"Nǐ hǎo! Wǒ jiào Lǐ Míng, nǐ jiào shénme míngzi?","m":"Xin chào! Tôi tên Lý Minh, bạn tên là gì?"},"options":[{"t":"你好，我是叫小红。","r":"Nǐ hǎo, wǒ shì jiào Xiǎo Hóng.","m":"(thừa 是)","ok":false,"fb":"Thừa 是: nói 我叫小红 hoặc 我是小红, không ghép cả hai."},{"t":"你好，我叫小红。","r":"Nǐ hǎo, wǒ jiào Xiǎo Hóng.","m":"Chào bạn, tôi tên Tiểu Hồng.","ok":true,"fb":"Đúng! 我叫 + tên là cách giới thiệu tự nhiên nhất."},{"t":"我名字你好。","r":"Wǒ míngzi nǐ hǎo.","m":"(vô nghĩa)","ok":false,"fb":"Câu không có động từ nên không rõ nghĩa. Hãy dùng 我叫 + tên."}]},{"npc":{"s":"李明","t":"你是哪国人？","r":"Nǐ shì nǎ guó rén?","m":"Bạn là người nước nào?"},"options":[{"t":"我越南人是。","r":"Wǒ Yuènán rén shì.","m":"(sai trật tự)","ok":false,"fb":"是 đứng giữa chủ ngữ và danh từ: 我是越南人."},{"t":"我是越南。","r":"Wǒ shì Yuènán.","m":"(thiếu 人)","ok":false,"fb":"越南 là tên nước. Muốn nói \"người Việt Nam\" phải thêm 人: 越南人."},{"t":"我是越南人。","r":"Wǒ shì Yuènán rén.","m":"Tôi là người Việt Nam.","ok":true,"fb":"Đúng! Quốc tịch = tên nước + 人."}]},{"npc":{"s":"李明","t":"你是学生吗？","r":"Nǐ shì xuésheng ma?","m":"Bạn là học sinh à?"},"options":[{"t":"我不学生。","r":"Wǒ bù xuésheng.","m":"(thiếu 是)","ok":false,"fb":"Phủ định của 是 là 不是 (đọc bú shì). Không bỏ 是."},{"t":"我不是学生，我是老师吗？","r":"Wǒ bú shì xuésheng, wǒ shì lǎoshī ma?","m":"(thừa 吗)","ok":false,"fb":"吗 chỉ dùng để hỏi. Câu trả lời khẳng định không thêm 吗."},{"t":"我不是学生，我是老师。","r":"Wǒ bú shì xuésheng, wǒ shì lǎoshī.","m":"Tôi không phải học sinh, tôi là giáo viên.","ok":true,"fb":"Đúng! 不是 rồi nói rõ mình là ai."}]},{"npc":{"s":"李明","t":"你会说中文吗？","r":"Nǐ huì shuō Zhōngwén ma?","m":"Bạn biết nói tiếng Trung không?"},"options":[{"t":"我说会一点儿中文。","r":"Wǒ shuō huì yìdiǎnr Zhōngwén.","m":"(sai trật tự)","ok":false,"fb":"会 đứng trước động từ: 我会说一点儿中文."},{"t":"我很会中文说。","r":"Wǒ hěn huì Zhōngwén shuō.","m":"(sai trật tự)","ok":false,"fb":"Động từ 说 phải đứng trước tân ngữ 中文: 我会说中文."},{"t":"我会说一点儿中文。","r":"Wǒ huì shuō yìdiǎnr Zhōngwén.","m":"Tôi biết nói một chút tiếng Trung.","ok":true,"fb":"Đúng! 会 + động từ + 一点儿 + tân ngữ."}]},{"npc":{"s":"李明","t":"很高兴认识你！","r":"Hěn gāoxìng rènshi nǐ!","m":"Rất vui được làm quen với bạn!"},"options":[{"t":"我很高兴认识你也。","r":"Wǒ hěn gāoxìng rènshi nǐ yě.","m":"(sai vị trí 也)","ok":false,"fb":"也 phải đứng trước động từ hoặc tính từ: 我也很高兴认识你."},{"t":"不客气。","r":"Bú kèqi.","m":"Không có gì.","ok":false,"fb":"Chưa ai cảm ơn bạn, nên 不客气 không hợp ngữ cảnh."},{"t":"我也很高兴认识你。","r":"Wǒ yě hěn gāoxìng rènshi nǐ.","m":"Tôi cũng rất vui được làm quen với bạn.","ok":true,"fb":"Đúng! 也 đứng ngay sau chủ ngữ, trước 很."}]}]}];
+const TUTOR_TOPICS = ['304', '305', '306', '307', '308', '309', '310', '311', '312', '313', '314', '315'];
+// Ngày → chủ đề học. Mỗi tuần dồn vào 1 nhóm từ; ngày cuối tuần là ngày ôn + đo tiến bộ.
+const TUTOR_PLAN = [
+  { d: 1, w: 1, t: ['304'] }, { d: 2, w: 1, t: ['304'] }, { d: 3, w: 1, t: ['304'] },
+  { d: 4, w: 1, t: ['305'] }, { d: 5, w: 1, t: ['305'] }, { d: 6, w: 1, t: ['305'] },
+  { d: 7, w: 1, t: ['304', '305'], review: true },
+  { d: 8, w: 2, t: ['306'] }, { d: 9, w: 2, t: ['306'] }, { d: 10, w: 2, t: ['306'] },
+  { d: 11, w: 2, t: ['307'] }, { d: 12, w: 2, t: ['307'] }, { d: 13, w: 2, t: ['307'] },
+  { d: 14, w: 2, t: ['306', '307'], review: true },
+  { d: 15, w: 3, t: ['308'] }, { d: 16, w: 3, t: ['308'] }, { d: 17, w: 3, t: ['308'] },
+  { d: 18, w: 3, t: ['309'] }, { d: 19, w: 3, t: ['309'] }, { d: 20, w: 3, t: ['309'] },
+  { d: 21, w: 3, t: ['308', '309'], review: true },
+  { d: 22, w: 4, t: ['310'] }, { d: 23, w: 4, t: ['310'] }, { d: 24, w: 4, t: ['311'] },
+  { d: 25, w: 4, t: ['312'] }, { d: 26, w: 4, t: ['312'] }, { d: 27, w: 4, t: ['313'] },
+  { d: 28, w: 4, t: ['310', '311', '312', '313'], review: true },
+  { d: 29, w: 5, t: ['314'] }, { d: 30, w: 5, t: ['315'], review: true, final: true },
+];
+const TUTOR_WEEKS = {
+  1: { name: 'Chào hỏi & giới thiệu', level: 'Dễ', roleplay: 'meet', topics: ['304', '305'] },
+  2: { name: 'Ăn uống & gọi món', level: 'Dễ', roleplay: 'order', topics: ['306', '307'] },
+  3: { name: 'Chỉ đường & giao thông', level: 'Vừa', roleplay: 'route', topics: ['308', '309'] },
+  4: { name: 'Câu hỏi & thời gian', level: 'Vừa', roleplay: 'meet', topics: ['310', '311', '312', '313'] },
+  5: { name: 'Cảm xúc & tổng kết', level: 'Khá', roleplay: 'order', topics: ['314', '315'] },
+};
+// Gợi ý nội dung nghe theo độ khó. Tên kênh/phim chỉ là gợi ý phổ biến: không tìm được thì thay bằng nội dung cùng trình độ.
+const TUTOR_MEDIA = {
+  'Dễ': [
+    '📺 Hoạt hình thiếu nhi tiếng Trung (ví dụ Peppa Pig bản tiếng Trung), bật phụ đề chữ Hán',
+    '🎧 Podcast học tiếng Trung dành cho người mới (ví dụ ChinesePod mức Newbie, Coffee Break Chinese)',
+    '▶️ YouTube bài học phát âm và hội thoại ngắn (ví dụ Yoyo Chinese, Mandarin Corner)',
+  ],
+  'Vừa': [
+    '▶️ YouTube hội thoại đời thường có phụ đề chữ Hán + pinyin (ví dụ Mandarin Corner)',
+    '🎧 Podcast nói chậm (ví dụ Slow Chinese): nghe 1 lượt không nhìn chữ, rồi nghe lại có chữ',
+    '📺 Sitcom gia đình ngắn tập (ví dụ 家有儿女), bật phụ đề chữ Hán',
+  ],
+  'Khá': [
+    '📺 Phim/sitcom tiếng Trung, tắt phụ đề tiếng Việt, chỉ để phụ đề chữ Hán',
+    '🎧 Podcast tốc độ tự nhiên: chỉ cần bắt từ khóa đã học, không cần hiểu hết',
+    '▶️ Vlog ẩm thực hoặc du lịch tiếng Trung: tìm lại các từ gọi món, chỉ đường đã học',
+  ],
+};
+const TUTOR_SPEAK_PROMPTS = [
+  'Tự giới thiệu 30 giây: tên, quốc tịch, nghề nghiệp. Ghi âm lại và nghe lại một lần.',
+  'Nói to 5 câu chào hỏi đã học với tốc độ chậm, rồi nhanh dần.',
+  'Gọi một món ăn và một đồ uống bằng tiếng Trung, tự đóng cả vai khách lẫn nhân viên.',
+  'Chỉ đường từ nhà bạn đến trạm xe gần nhất bằng các câu ngắn (一直走, 往右拐, 在...旁边).',
+  'Tự hỏi và tự trả lời 5 câu hỏi dùng 什么 / 哪儿 / 几 / 怎么 / 为什么.',
+  'Kể lịch một ngày của bạn: mấy giờ dậy, ăn, học, ngủ (dùng 点, 半, 先, 然后).',
+  'Nói về cảm xúc hôm nay trong 3 câu dùng 很 / 有点儿 / 太...了.',
+];
+
+const TUTOR_SPEAK_BY_WEEK = { 1: [0, 1], 2: [2, 1], 3: [3, 1], 4: [4, 5], 5: [6, 1] };
+const tz = (text) => h('span', { lang: 'zh-Hans', style: { fontSize: '1.2rem', lineHeight: 1.5 } }, text);
+function tutorLoad() { try { return JSON.parse(localStorage.getItem(TUTOR_KEY)) || {}; } catch (e) { return {}; } }
+function tutorSave(o) { try { localStorage.setItem(TUTOR_KEY, JSON.stringify(o)); } catch (e) {} }
+function tutorTopic(id) { return ((DATA.zh && DATA.zh.topics) || []).find((t) => t.id === id); }
+function tutorTasks(p) {
+  const w = TUTOR_WEEKS[p.w];
+  return [
+    { k: 'learn', ico: '📚', label: 'Học từ mới trong app', min: 15 },
+    { k: 'shadow', ico: '🗣️', label: 'Shadowing: nghe, lặp lại ngay, 5 câu', min: 10 },
+    { k: 'media', ico: '🎧', label: 'Nghe/xem nội dung tiếng Trung (mức ' + w.level + ')', min: 15 },
+    { k: 'speak', ico: '💬', label: p.review ? 'Hội thoại tình huống + đo tiến bộ tuần' : 'Bài nói của ngày', min: 10 },
+  ];
+}
+function tutorDayDone(st, p) { return tutorTasks(p).every((t) => st.done && st.done['d' + p.d + ':' + t.k]); }
+function tutorShadowSentences(p) {
+  const words = p.t.flatMap((id) => (tutorTopic(id) || { vocab: [] }).vocab);
+  if (!words.length) return [];
+  const out = [];
+  for (let i = 0; i < 5; i++) out.push(words[(p.d * 5 + i * 3) % words.length]);
+  return [...new Map(out.map((v) => [v.id, v])).values()];
+}
+function tutorOpenTopic(id, close) {
+  const t = tutorTopic(id);
+  if (!t || !t.lessons) return;
+  let i = t.lessons.findIndex((l, n) => !lessonDone(t, n));
+  if (i < 0) i = 0;
+  close();
+  lessonView(t, i);
+}
+function tutorSim(a, b) { // độ khớp ký tự (LCS) giữa câu mẫu và câu nhận dạng được
+  const x = [...a.replace(/[^\u4e00-\u9fff]/g, '')], y = [...b.replace(/[^\u4e00-\u9fff]/g, '')];
+  if (!x.length) return { pct: 0, miss: [] };
+  const dp = Array.from({ length: x.length + 1 }, () => new Array(y.length + 1).fill(0));
+  for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++)
+    dp[i][j] = x[i - 1] === y[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+  const used = new Set(); let i = x.length, j = y.length;
+  while (i > 0 && j > 0) {
+    if (x[i - 1] === y[j - 1]) { used.add(i - 1); i--; j--; } else if (dp[i - 1][j] >= dp[i][j - 1]) i--; else j--;
+  }
+  return { pct: Math.round(dp[x.length][y.length] / x.length * 100), miss: x.filter((_, n) => !used.has(n)) };
+}
+function tutorMicBtn(target) {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const out = h('div', { class: 'small muted', style: { marginTop: '6px' } });
+  const btn = h('button', { class: 'ghost', style: { padding: '6px 12px', minHeight: '34px' }, onclick: () => {
+    if (!SR) { out.textContent = 'Trình duyệt này chưa hỗ trợ nhận giọng nói. Hãy thử Chrome hoặc Safari mới.'; return; }
+    const rec = new SR(); rec.lang = 'zh-CN'; rec.interimResults = false; rec.maxAlternatives = 1;
+    out.textContent = '🎤 Đang nghe... hãy đọc to câu trên';
+    rec.onresult = (e) => {
+      const said = e.results[0][0].transcript, r = tutorSim(target, said);
+      out.replaceChildren(h('div', {}, 'Máy nghe được: ', h('b', { lang: 'zh-Hans' }, said)),
+        h('div', {}, 'Khớp chữ: ', h('b', {}, r.pct + '%'), r.miss.length ? ' · chưa khớp: ' + r.miss.join(' ') + '. Nghe lại mẫu, chú ý thanh điệu.' : ' · rất tốt!'),
+        h('div', { class: 'muted' }, 'Lưu ý: đây là so khớp chữ nhận dạng được, không chấm riêng từng thanh điệu.'));
+    };
+    rec.onerror = () => { out.textContent = 'Không nghe được. Kiểm tra quyền micro rồi thử lại.'; };
+    try { rec.start(); } catch (e) { out.textContent = 'Không bật được micro.'; }
+  } }, '🎤 Đọc lại câu này');
+  return h('div', {}, btn, out);
+}
+
+function openTutor(startTab) {
+  if (document.getElementById('tutor-ov')) return;
+  if (!document.getElementById('tutor-css')) {
+    const st = document.createElement('style'); st.id = 'tutor-css';
+    st.textContent = '#tutor-ov{position:fixed;inset:0;z-index:98;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}' +
+      '#tutor-ov .tw{max-width:560px;margin:0 auto;padding:14px 16px 40px}' +
+      '.tu-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;box-shadow:var(--card-shadow)}' +
+      '.tu-tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.tu-tabs button{white-space:nowrap}' +
+      '.tu-tabs .on{background:var(--teal);color:var(--teal-ink);border-color:var(--teal)}' +
+      '.tu-bar{height:8px;border-radius:6px;background:var(--sunk);overflow:hidden}.tu-bar i{display:block;height:100%;background:var(--teal)}' +
+      '.tu-row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}' +
+      '.tu-opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}' +
+      '.tu-opt:disabled{color:var(--ink);opacity:1}.tu-opt.good{background:var(--good-bg);border-color:var(--good)}.tu-opt.bad{background:var(--bad-bg);border-color:var(--bad)}' +
+      '.tu-bubble{background:var(--teal-soft);border-radius:14px;padding:12px;margin:8px 0}' +
+      '.tu-done{opacity:.6}';
+    document.head.appendChild(st);
+  }
+  const ov = h('div', { id: 'tutor-ov' });
+  document.body.appendChild(ov);
+  const close = () => { ov.remove(); try { document.body.style.overflow = ''; } catch (e) {} };
+  document.body.style.overflow = 'hidden';
+  const state = { tab: startTab || 'plan', open: null, rp: null, quiz: null, copied: false };
+  const stor = tutorLoad(); stor.done = stor.done || {}; stor.weeks = stor.weeks || {};
+  if (!stor.start) { stor.start = new Date().toISOString().slice(0, 10); tutorSave(stor); }
+  const today = () => (TUTOR_PLAN.find((p) => !tutorDayDone(stor, p)) || TUTOR_PLAN[29]);
+
+  function render() {
+    const tabs = [['plan', '📅 Kế hoạch'], ['talk', '💬 Hội thoại'], ['prog', '📈 Tiến bộ'], ['ai', '🤖 Gia sư AI']];
+    const body = state.tab === 'plan' ? viewPlan() : state.tab === 'talk' ? viewTalk() : state.tab === 'prog' ? viewProg() : viewAi();
+    ov.replaceChildren(h('div', { class: 'tw' },
+      h('div', { class: 'row between', style: { alignItems: 'center' } }, h('h2', { style: { margin: 0 } }, '🧑‍🏫 Gia sư tiếng Trung'),
+        h('button', { class: 'ghost', onclick: close }, '✕ Đóng')),
+      h('div', { class: 'tu-tabs' }, ...tabs.map(([k, l]) => h('button', { class: 'ghost' + (state.tab === k ? ' on' : ''), onclick: () => { state.tab = k; state.rp = null; state.quiz = null; render(); } }, l))),
+      body));
+  }
+
+  // ---------- Kế hoạch ----------
+  function viewPlan() {
+    const done = TUTOR_PLAN.filter((p) => tutorDayDone(stor, p)).length, td = today();
+    const openDay = state.open == null ? td.d : state.open;
+    const dayCard = (p) => {
+      const isOpen = openDay === p.d, fin = tutorDayDone(stor, p), w = TUTOR_WEEKS[p.w];
+      const head = h('div', { class: 'row between', style: { alignItems: 'center', cursor: 'pointer' }, onclick: () => { state.open = isOpen ? -1 : p.d; render(); } },
+        h('div', {}, h('b', {}, (fin ? '✅ ' : '') + 'Ngày ' + p.d), h('span', { class: 'small muted' }, ' · ' + p.t.map((id) => (tutorTopic(id) || {}).sub || id).join(' + '))),
+        h('span', {}, isOpen ? '▲' : '▼'));
+      if (!isOpen) return h('div', { class: 'tu-card' + (fin ? ' tu-done' : '') }, head);
+      const tasks = tutorTasks(p).map((t) => {
+        const key = 'd' + p.d + ':' + t.k, on = !!stor.done[key];
+        const detail = [];
+        if (t.k === 'learn') detail.push(...p.t.map((id) => h('button', { class: 'ghost', style: { margin: '4px 6px 0 0' }, onclick: () => tutorOpenTopic(id, close) }, '▶ ' + ((tutorTopic(id) || {}).sub || id))));
+        if (t.k === 'shadow') {
+          detail.push(h('div', { class: 'small muted' }, 'Bấm nghe, dừng lại, lặp lại thật to đúng nhịp và ngữ điệu. Lần 2 dùng nút nghe chậm.'));
+          tutorShadowSentences(p).forEach((v) => detail.push(h('div', { class: 'tu-row' },
+            h('div', { style: { flex: 1 } }, tz(v.ex), h('div', { class: 'small muted' }, v.exr), h('div', { class: 'small muted' }, v.exm)),
+            spk('zh', v.ex, { cls: 'big' }), spk('zh', v.ex, { slow: true, cls: 'big' }))));
+        }
+        if (t.k === 'media') detail.push(...TUTOR_MEDIA[w.level].map((x) => h('div', { class: 'small' }, x)), h('div', { class: 'small muted' }, 'Mục tiêu: bắt được từ đã học, không cần hiểu hết.'));
+        if (t.k === 'speak') {
+          if (p.review) detail.push(h('button', { class: 'ghost', onclick: () => { state.tab = 'talk'; state.rp = null; render(); } }, '💬 Làm hội thoại tình huống'),
+            h('button', { class: 'ghost', style: { marginLeft: '6px' }, onclick: () => { state.tab = 'prog'; render(); } }, '📈 Làm bài đo tuần ' + p.w));
+          else { const pool = TUTOR_SPEAK_BY_WEEK[p.w]; detail.push(h('div', { class: 'small' }, TUTOR_SPEAK_PROMPTS[pool[p.d % pool.length]])); }
+        }
+        return h('div', { class: 'tu-row', style: { alignItems: 'flex-start' } },
+          h('input', { type: 'checkbox', checked: on, style: { width: '22px', height: '22px', marginTop: '2px' }, onchange: (e) => { stor.done[key] = e.target.checked ? 1 : 0; tutorSave(stor); render(); } }),
+          h('div', { style: { flex: 1 } }, h('b', {}, t.ico + ' ' + t.label), h('span', { class: 'small muted' }, ' · ~' + t.min + ' phút'), h('div', {}, ...detail)));
+      });
+      return h('div', { class: 'tu-card' }, head, h('div', { class: 'small muted', style: { margin: '6px 0' } }, 'Tuần ' + p.w + ' · ' + w.name + (p.final ? ' · NGÀY TỔNG KẾT' : p.review ? ' · ngày ôn tập' : '')), ...tasks,
+        h('div', { class: 'small muted', style: { marginTop: '8px' } }, 'Tổng ~50 phút. Bận thì làm 20 phút: học từ mới + shadowing, bỏ mục nghe.'));
+    };
+    const weekBlocks = [1, 2, 3, 4, 5].map((w) => h('div', {}, h('h3', { style: { margin: '16px 0 0' } }, 'Tuần ' + w + ': ' + TUTOR_WEEKS[w].name), ...TUTOR_PLAN.filter((p) => p.w === w).map(dayCard)));
+    return h('div', {},
+      h('div', { class: 'tu-card' }, h('b', {}, 'Hoàn thành ' + done + '/30 ngày'), h('div', { class: 'tu-bar', style: { margin: '8px 0' } }, h('i', { style: { width: (done / 30 * 100) + '%' } })),
+        h('div', { class: 'small muted' }, 'Hôm nay: Ngày ' + td.d + '. Bắt đầu từ ' + stor.start + '. Mỗi ngày tick đủ 4 mục để tính hoàn thành. 12 chủ đề, 200 từ nằm ở danh mục "Gia sư 200 từ" trong app.')),
+      ...weekBlocks);
+  }
+
+  // ---------- Hội thoại ----------
+  function viewTalk() {
+    if (!state.rp) {
+      return h('div', {}, h('p', { class: 'small muted' }, 'Chọn một tình huống. Bạn chọn câu trả lời, app sửa lỗi ngay sau mỗi câu và cho bạn đọc lại để so khớp phát âm.'),
+        ...TUTOR_ROLEPLAYS.map((sc) => h('button', { class: 'tu-opt', onclick: () => { state.rp = { sc, i: 0, picked: null, score: 0, wrong: [], pin: false }; render(); } },
+          h('b', {}, sc.emoji + ' ' + sc.title), h('div', { class: 'small muted' }, sc.intro))));
+    }
+    const rp = state.rp, sc = rp.sc;
+    if (rp.i >= sc.turns.length) {
+      const total = sc.turns.length;
+      return h('div', { class: 'tu-card' }, h('h3', {}, '🎉 Hoàn thành: ' + sc.title), h('p', {}, 'Đúng ngay lần đầu: ', h('b', {}, rp.score + '/' + total)),
+        rp.wrong.length ? h('div', {}, h('b', {}, 'Cần sửa:'), ...rp.wrong.map((w) => h('div', { class: 'tu-row' }, h('div', { style: { flex: 1 } },
+          h('div', { class: 'small muted' }, 'Bạn chọn: ' + w.pick), h('div', {}, '✅ ', tz(w.right.t), h('div', { class: 'small muted' }, w.right.r + ' · ' + w.right.m), h('div', { class: 'small' }, w.fb))), spk('zh', w.right.t, { cls: 'big' })))) : h('p', {}, 'Không sai câu nào, rất tốt!'),
+        h('div', { class: 'row', style: { gap: '8px', marginTop: '10px' } }, h('button', { onclick: () => { state.rp = { sc, i: 0, picked: null, score: 0, wrong: [], pin: false }; render(); } }, 'Làm lại'),
+          h('button', { class: 'ghost', onclick: () => { state.rp = null; render(); } }, 'Chọn tình huống khác')));
+    }
+    const turn = sc.turns[rp.i], npc = turn.npc, picked = rp.picked;
+    const right = turn.options.find((o) => o.ok);
+    return h('div', {},
+      h('div', { class: 'small muted' }, sc.emoji + ' ' + sc.title + ' · câu ' + (rp.i + 1) + '/' + sc.turns.length),
+      h('div', { class: 'tu-bubble' }, h('div', { class: 'small muted' }, npc.s), h('div', { class: 'row', style: { alignItems: 'center', gap: '8px' } }, h('div', { style: { flex: 1 } }, tz(npc.t),
+        rp.pin || picked ? h('div', { class: 'small muted' }, npc.r) : null, picked ? h('div', { class: 'small muted' }, npc.m) : null), spk('zh', npc.t, { cls: 'big' }), spk('zh', npc.t, { slow: true, cls: 'big' })),
+        h('button', { class: 'ghost', style: { marginTop: '6px', padding: '4px 10px', minHeight: '30px' }, onclick: () => { rp.pin = !rp.pin; render(); } }, rp.pin ? 'Ẩn pinyin' : 'Hiện pinyin')),
+      h('div', { class: 'small muted' }, 'Bạn trả lời thế nào?'),
+      ...turn.options.map((o) => {
+        const cls = 'tu-opt' + (picked ? (o === right ? ' good' : o === picked ? ' bad' : '') : '');
+        return h('button', { class: cls, disabled: !!picked, onclick: () => {
+          rp.picked = o;
+          if (o.ok) { if (!rp.retry) rp.score++; } else rp.wrong.push({ pick: o.t, right, fb: o.fb });
+          render();
+        } }, tz(o.t), (rp.pin || picked) ? h('div', { class: 'small muted' }, o.r) : null, picked ? h('div', { class: 'small muted' }, o.m) : null);
+      }),
+      picked ? h('div', { class: 'tu-card' }, h('b', {}, picked.ok ? '✅ Chính xác' : '❌ Chưa đúng'), h('div', { style: { margin: '6px 0' } }, picked.fb),
+        picked.ok ? null : h('div', {}, h('b', {}, 'Câu đúng: '), tz(right.t), h('div', { class: 'small muted' }, right.r + ' · ' + right.m), h('div', { class: 'small', style: { marginTop: '4px' } }, right.fb)),
+        h('div', { class: 'small', style: { marginTop: '8px' } }, h('b', {}, 'Luyện phát âm câu đúng: '), spk('zh', right.t, { cls: 'big' }), spk('zh', right.t, { slow: true, cls: 'big' })),
+        tutorMicBtn(right.t),
+        h('button', { style: { marginTop: '10px' }, onclick: () => { rp.i++; rp.picked = null; render(); } }, rp.i + 1 >= sc.turns.length ? 'Xem kết quả' : 'Câu tiếp theo →')) : null);
+  }
+
+  // ---------- Tiến bộ ----------
+  function weekWords(w) {
+    const ids = [];
+    for (let k = 1; k <= w; k++) ids.push(...TUTOR_WEEKS[k].topics);
+    return ids.flatMap((id) => (tutorTopic(id) || { vocab: [] }).vocab);
+  }
+  function viewProg() {
+    if (state.quiz) return viewQuiz();
+    const rows = [1, 2, 3, 4, 5].map((w) => {
+      const r = stor.weeks[w], pass = r && r.pct >= 80;
+      return h('div', { class: 'tu-card' }, h('div', { class: 'row between', style: { alignItems: 'center' } },
+        h('div', {}, h('b', {}, 'Tuần ' + w + ': ' + TUTOR_WEEKS[w].name), h('div', { class: 'small muted' }, r ? ('Gần nhất ' + r.date + ': ' + r.score + '/' + r.total + ' (' + r.pct + '%) ' + (pass ? '✅ đạt' : '🔁 ôn thêm') + ' · tự chấm shadowing ' + (r.shadow || '–') + '/5 · nghe hiểu ' + (r.listen == null ? '–' : r.listen + '%')) : 'Chưa làm bài đo')),
+        h('button', { class: 'ghost', onclick: () => { startQuiz(w); } }, r ? 'Làm lại' : 'Làm bài')));
+    });
+    return h('div', {}, h('p', { class: 'small muted' }, 'Mỗi cuối tuần làm 3 phép đo: (1) quiz 10 từ đã học tới tuần đó, đạt từ 80%; (2) tự chấm shadowing 1–5; (3) nghe 1 phút tiếng Trung và ước lượng % hiểu. Xem 3 số đi lên theo tuần là biết có tiến bộ.'), ...rows);
+  }
+  function startQuiz(w) {
+    const pool = weekWords(w), pick = [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+    state.quiz = { w, i: 0, score: 0, picked: null, finished: false, items: pick.map((v) => ({ v, opts: [v, ...pool.filter((x) => x.m !== v.m).sort(() => Math.random() - 0.5).slice(0, 3)].sort(() => Math.random() - 0.5) })) };
+    render();
+  }
+  function viewQuiz() {
+    const q = state.quiz;
+    if (q.finished) {
+      const pct = Math.round(q.score / q.items.length * 100);
+      let shadow = 3, listen = 50;
+      return h('div', { class: 'tu-card' }, h('h3', {}, 'Kết quả tuần ' + q.w + ': ' + q.score + '/' + q.items.length + ' (' + pct + '%)'), h('p', {}, pct >= 80 ? '✅ Đạt. Sang tuần mới.' : '🔁 Dưới 80%: ôn lại các chủ đề tuần này rồi làm lại.'),
+        h('label', { class: 'small' }, 'Tự chấm shadowing (1–5): ', h('input', { type: 'number', min: 1, max: 5, value: shadow, style: { width: '60px' }, oninput: (e) => { shadow = +e.target.value; } })),
+        h('br'), h('label', { class: 'small' }, 'Nghe 1 phút, hiểu khoảng (%): ', h('input', { type: 'number', min: 0, max: 100, value: listen, style: { width: '70px' }, oninput: (e) => { listen = +e.target.value; } })),
+        h('div', { style: { marginTop: '10px' } }, h('button', { onclick: () => {
+          stor.weeks[q.w] = { score: q.score, total: q.items.length, pct, date: new Date().toISOString().slice(0, 10), shadow, listen }; tutorSave(stor); state.quiz = null; render();
+        } }, 'Lưu kết quả')));
+    }
+    const it = q.items[q.i];
+    return h('div', {}, h('div', { class: 'small muted' }, 'Bài đo tuần ' + q.w + ' · ' + (q.i + 1) + '/' + q.items.length),
+      h('div', { class: 'tu-bubble' }, h('div', { class: 'row', style: { alignItems: 'center', gap: '8px' } }, h('div', { style: { flex: 1 } }, tz(it.v.w), q.picked ? h('div', { class: 'small muted' }, it.v.r) : null), spk('zh', it.v.w, { cls: 'big' }))),
+      ...it.opts.map((o) => h('button', { class: 'tu-opt' + (q.picked ? (o === it.v ? ' good' : o === q.picked ? ' bad' : '') : ''), disabled: !!q.picked, onclick: () => { q.picked = o; if (o === it.v) q.score++; render(); } }, o.m)),
+      q.picked ? h('button', { onclick: () => { q.picked = null; q.i++; if (q.i >= q.items.length) q.finished = true; render(); } }, q.i + 1 >= q.items.length ? 'Xem kết quả' : 'Tiếp →') : null);
+  }
+
+  // ---------- Gia sư AI ----------
+  function viewAi() {
+    const prompt = 'Hãy đóng vai một gia sư tiếng Trung cá nhân hóa cho tôi. Trong 5 tuần giúp tôi: (1) Dạy 200 từ vựng thông dụng nhất nhóm theo chào hỏi, ăn uống, chỉ đường, câu hỏi, thời gian, cảm xúc, kèm phát âm, cách dùng, ví dụ và mẹo ghi nhớ. (2) Trò chuyện thực hành với tôi về các chủ đề hàng ngày như gọi món, hỏi đường, làm quen. (3) Sửa lỗi ngữ pháp và phát âm của tôi sau mỗi câu. (4) Xây kế hoạch đắm chìm 30 ngày tại nhà: phim/YouTube/podcast theo độ khó, bài luyện nói + shadowing hằng ngày, lịch thực tế và cách đo tiến bộ mỗi tuần. Tôi đang học theo app Lingogo Chinese, danh mục "Gia sư 200 từ". Bắt đầu bằng việc hỏi trình độ hiện tại của tôi.';
+    const ta = h('textarea', { readonly: true, rows: 9, style: { width: '100%', boxSizing: 'border-box', fontSize: '.85rem' } }, prompt);
+    return h('div', {}, h('div', { class: 'tu-card' }, h('b', {}, 'Muốn trò chuyện tự do với gia sư AI?'),
+      h('p', { class: 'small' }, 'App này chạy offline nên chưa tích hợp AI trò chuyện tự do. Bạn có thể dán lời nhắc dưới đây vào Claude (hoặc AI khác) để có gia sư hỏi trình độ, trò chuyện và sửa lỗi từng câu, rồi quay lại app để học từ và theo kế hoạch.'),
+      ta,
+      h('div', { class: 'row', style: { gap: '8px', marginTop: '10px' } },
+        h('button', { onclick: async () => { try { await navigator.clipboard.writeText(prompt); state.copied = true; } catch (e) { ta.select(); try { document.execCommand('copy'); state.copied = true; } catch (e2) {} } render(); } }, state.copied ? '✅ Đã sao chép' : '📋 Sao chép lời nhắc'),
+        h('a', { href: 'https://claude.ai/new', target: '_blank', rel: 'noopener', class: 'btn ghost', style: { padding: '10px 14px', border: '1px solid var(--line)', borderRadius: '12px' } }, 'Mở Claude ↗'))));
+  }
+  render();
+}
+
+// Nút "Gia sư" cạnh nút Lộ trình ở đầu trang
+function langSwitch() {
+  return h('span', { style: { display: 'inline-flex', gap: '6px', alignItems: 'center' } },
+    h('button', { class: 'langchip', 'aria-label': 'Gia sư tiếng Trung', title: 'Gia sư: kế hoạch 30 ngày, hội thoại, đo tiến bộ', onclick: () => openTutor() }, h('span', {}, '🧑‍🏫 Gia sư')),
+    langSwitchBase());
+}
+// </TUTOR-MODULE>
 
 // ===== Khởi động =====
 (async () => {

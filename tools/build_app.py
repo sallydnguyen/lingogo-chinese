@@ -2629,6 +2629,11 @@ def main() -> None:
         label="checkAppUpdate reloadKey",
     )
 
+    # Gia sư 200 từ: chèn module kế hoạch 30 ngày / hội thoại / đo tiến bộ (tools/tutor_module.js)
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from inject_tutor import inject as inject_tutor
+    html = inject_tutor(html)
     DST_HTML.write_text(html, encoding="utf-8")
     print(f"Generated {DST_HTML} ({len(html.encode('utf-8')):,} bytes, build {build_id}, v{app_ver})")
 
